@@ -1,0 +1,88 @@
+{
+  "manifestVersion": 2,
+  "id": "packycode-balance",
+  "name": "PackyCode 余额",
+  "version": "0.1.0",
+  "description": "监控 PackyCode/PackyAPI 账户余额。",
+  "engines": {
+    "orca": ">=1.4.248"
+  },
+  "execution": "trusted-worker",
+  "pluginApi": 1,
+  "main": "src/worker.ts",
+  "contributes": {
+    "panels": [
+      {
+        "id": "packycode-balance",
+        "title": "PackyCode 余额",
+        "icon": "blocks",
+        "entry": "src/panel.tsx",
+        "ui": "components"
+      }
+    ],
+    "commands": [
+      {
+        "id": "packy.refresh",
+        "title": "刷新 Packy 余额"
+      }
+    ],
+    "statusBarItems": [
+      {
+        "id": "packy-balance-status",
+        "text": "Packy —",
+        "icon": "gauge",
+        "tone": "neutral",
+        "tooltip": "PackyCode 余额",
+        "command": "packy.refresh"
+      }
+    ],
+    "settings": [
+      {
+        "key": "proxy_url",
+        "title": "HTTP 代理地址",
+        "description": "可填写本地 HTTP 代理，例如 http://127.0.0.1:7897；留空则直连。",
+        "type": "string",
+        "default": "http://127.0.0.1:7897"
+      },
+      {
+        "key": "user_id",
+        "title": "Packy 用户 ID",
+        "description": "在 Packy 控制台执行 JSON.parse(localStorage.user).id 获得的数字。",
+        "type": "integer",
+        "default": 0,
+        "minimum": 0
+      },
+      {
+        "key": "refresh_interval_seconds",
+        "title": "刷新间隔（秒）",
+        "description": "插件启用时的自动刷新间隔，修改后需重启插件。",
+        "type": "integer",
+        "default": 300,
+        "minimum": 60,
+        "maximum": 86400
+      },
+      {
+        "key": "alert_threshold_usd",
+        "title": "低余额提醒阈值（美元）",
+        "description": "余额小于或等于该金额时显示警告并发送桌面通知。",
+        "type": "number",
+        "default": 5,
+        "minimum": 0
+      }
+    ]
+  },
+  "capabilities": [
+    {
+      "kind": "storage:own"
+    },
+    {
+      "kind": "secrets:own"
+    },
+    {
+      "kind": "settings:own"
+    },
+    {
+      "kind": "notifications:show"
+    }
+  ]
+}
